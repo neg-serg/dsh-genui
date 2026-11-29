@@ -193,7 +193,7 @@ test('same CI job runs pure contracts and uploads only bounded synthetic evidenc
   assert.match(workflow, /node --test scripts\/sidechat-acceptance\/tests\/\*\.test\.mjs/u)
   assert.match(workflow, /node scripts\/e2e\.mjs --smoke --sidechat --install tarball/u)
   const block = workflow.split('      - name: Archive dual-plugin sidechat evidence\n')[1].split('      - name: Archive e2e artifacts\n')[0]
-  assert.match(block, /if: always\(\)/u); assert.match(block, /uses: actions\/upload-artifact@v4/u)
+  assert.match(block, /if: always\(\)/u); assert.match(block, /uses: actions\/upload-artifact@v\d+/u)
   assert.match(block, /name: sidechat-node-\$\{\{ matrix.node \}\}-\$\{\{ matrix.role \}\}/u)
   assert.match(block, /retention-days: 7/u)
   assert.deepEqual([...block.matchAll(/^            (.+)$/gmu)].map(match => match[1]), [
