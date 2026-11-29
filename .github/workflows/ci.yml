@@ -29,13 +29,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.7.0
 
@@ -62,7 +62,7 @@ jobs:
       - name: Restore current host dependencies
         if: matrix.role == 'current'
         id: host_dependencies
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.host_store.outputs.path }}
           key: dsh-host-${{ runner.os }}-${{ runner.arch }}-pnpm${{ steps.host_store.outputs.manager }}-${{ env.HOST_SHA }}
@@ -75,7 +75,7 @@ jobs:
 
       - name: Save completed current host dependencies
         if: success() && matrix.role == 'current' && steps.host_dependencies.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.host_store.outputs.path }}
           key: ${{ steps.host_dependencies.outputs.cache-primary-key }}
@@ -120,7 +120,7 @@ jobs:
 
       - name: Archive synthetic Map browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: map-${{ matrix.node }}-${{ matrix.role }}
           retention-days: 7
@@ -132,7 +132,7 @@ jobs:
 
       - name: Archive gallery and computed browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gallery-${{ matrix.node }}-${{ matrix.role }}
           path: |
@@ -146,7 +146,7 @@ jobs:
       # Only bounded synthetic screenshots and explicit verdicts, never HOME/logs/config.
       - name: Archive dual-plugin sidechat evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sidechat-node-${{ matrix.node }}-${{ matrix.role }}
           retention-days: 7
@@ -161,7 +161,7 @@ jobs:
 
       - name: Archive e2e artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-artifacts
           path: |
@@ -173,13 +173,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.7.0
 
@@ -214,7 +214,7 @@ jobs:
 
       - name: Archive newline browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: text-newlines-browser
           path: |
@@ -232,13 +232,13 @@ jobs:
         node: [22, 24]
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.7.0
 
@@ -267,11 +267,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 11.7.0
       - name: Install plugin dependencies
@@ -303,7 +303,7 @@ jobs:
           DSH_HOST_VERSION: ${{ matrix.version }}
       - name: Archive published host browser evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: published-${{ matrix.channel }}
           retention-days: 7
